@@ -1,10 +1,12 @@
-"""Invoke a reference method or method sequence; assertions remain in Go."""
+"""Invoke a reference method or method sequence."""
 
 import contextlib
 import json
+import os
 import runpy
 import sys
 from collections import deque
+from threading import Timer
 
 
 class TreeNode:
@@ -116,4 +118,7 @@ def main():
 
 
 if __name__ == "__main__":
+    timeout = Timer(5, os._exit, args=(124,))
+    timeout.daemon = True
+    timeout.start()
     main()

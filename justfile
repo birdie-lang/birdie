@@ -2,19 +2,25 @@ set default-list := true
 
 # Start the Birdie REPL.
 @repl:
-    go run ./cmd/birdie
+    cargo run --quiet -- repl
 
-# Run all Go tests.
+# Run the Rust tests and validate the example fixtures.
 @test:
-    go test ./...
+    cargo test
 
-# Check Go code for common mistakes.
-@vet:
-    go vet ./...
+# Check all native targets with Clippy.
+@lint:
+    cargo clippy --all-targets -- -D warnings
 
-# Format Go code.
+# Format the package.
 @fmt:
-    go fmt ./...
+    cargo fmt
 
-# Run vet and tests.
-@check: vet test
+# Check formatting, lint, and run tests.
+@check: fmt-check lint test
+
+# Check formatting without modifying files.
+@fmt-check:
+    cargo fmt --check
+
+alias vet := lint
